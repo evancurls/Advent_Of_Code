@@ -4,6 +4,7 @@
 
 from collections import Counter
 import sys
+from math import prod
 
 def open_file(filename) -> list[int]:
     with open(filename, "r") as f:
@@ -11,17 +12,45 @@ def open_file(filename) -> list[int]:
     return lines
 
 def main():
-    if len(sys.argv) > 1:
-        print(f"Received arguments: {sys.argv[1:]}")
-    else:
-        print("No arguments provided.")
+    if len(sys.argv) != 3:
+        print("Format: [file_name] [num_k]")
+        return -1
+    #argv 1 is filename
+    filename = sys.argv[1]
 
-    input = []
-    for arg in range(1,len(sys.argv)):
-        input = open_file(arg)
+    #ensure k is valid
+    try:
+        k = int(sys.argv[2])
+    except ValueError:
+        print("k must be an integer")
     
+    #ensure proper file insert
+    try:
+        input = open_file(filename)
+    except IndexError:
+        print("Format: [file_name] [num_k]")
+        return -1
+
+    #ensure k is valid num
+    assert k < len(input) and k > 0, "num_k must be a valid number"
+
+    count = Counter(input)
+    #argv 2 is num most frequent to return
+    try:
+        int(sys.argv[2])
+    except IndexError:
+        print("Format: [file_name] [num_k]")
+        return -1
+    except ValueError:
+        print("Invalid integer")
+        return -1
     
-    return
+    # gives ordered top elements
+    top_k = Counter(input).most_common(k)
+    print('Top {k}: {top_k}')
+    print(prod(number for number, _count in top_k))
+    
+    return 0
 
 if __name__ == "__main__":
     main()
