@@ -1,10 +1,8 @@
-# Maybe there's a faster way to find what they're 
-# looking for: identify the three most common IDs 
-# in the list. For example:
+# Evan Inrig
+# December 5th, 2026
+# pt1.py
 
-from collections import Counter
 import sys
-from math import prod
 
 def open_file(filename) -> str:
     with open(filename, "r") as f:
